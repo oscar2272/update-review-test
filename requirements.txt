@@ -1,2 +1,2 @@
 pydantic==1.10.13
-sqlalchemy==1.4.50
+sqlalchemy==2.1.10
