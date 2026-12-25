@@ -6,7 +6,7 @@ services:
     volumes:
       - ./data/pg:/var/lib/postgresql/data
   cache:
-    image: redis:7.0.12
+    image: redis:8.12.1
   photos:
     image: ghcr.io/immich-app/immich-server:v1.118.0
     environment:
