@@ -15,5 +15,5 @@ services:
     volumes:
       - ./data/photos:/usr/src/app/upload
   proxy:
-    image: traefik:v2.10
+    image: traefik:v3.8
     command: ["--providers.docker=true", "--entrypoints.web.address=:80"]
