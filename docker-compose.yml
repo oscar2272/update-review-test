@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:15.4
+    environment:
+      POSTGRES_PASSWORD: example
+    volumes:
+      - ./data/pg:/var/lib/postgresql/data
+  cache:
+    image: redis:7.0.12
+  photos:
+    image: ghcr.io/immich-app/immich-server:v1.118.0
+    environment:
+      UPLOAD_LOCATION: /usr/src/app/upload
+      DB_HOSTNAME: db
+    volumes:
+      - ./data/photos:/usr/src/app/upload
+  proxy:
+    image: traefik:v2.10
+    command: ["--providers.docker=true", "--entrypoints.web.address=:80"]
